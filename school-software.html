@@ -53,15 +53,16 @@
       align-items: center;
       text-align: center;
       gap: 0.4rem;
-      padding: 0 1.25rem;
+      padding: 0 0.75rem;
     }
+    @media (min-width: 901px) { .impact-num { white-space: nowrap; } }
     .impact-stat + .impact-stat { border-left: 1px solid var(--stone); }
     .impact-num {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-size: clamp(1.5rem, 2.2vw, 1.9rem);
       font-weight: 500;
       color: var(--teal);
-      line-height: 1;
+      line-height: 1.05;
     }
     .impact-label {
       font-size: 0.78rem;
@@ -345,8 +346,8 @@
       <span class="impact-label">your school owns what's built, no subscription</span>
     </div>
     <div class="impact-stat">
-      <span class="impact-num">Free</span>
-      <span class="impact-label">discovery visit to find what's worth building</span>
+      <span class="impact-num">Free discovery visit</span>
+      <span class="impact-label">to find what's worth building</span>
     </div>
   </div>
 </div>
