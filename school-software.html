@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- DRAFT PAGE: not linked from navigation, not in sitemap, noindexed. Remove the noindex tag and draft banner before going live. -->
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bespoke School Software | Empowered Schools</title>
+  <meta name="description" content="Custom software built inside your school for business administration and operations: less manual work, real cost savings, and better insight into your students. By James Lorimer, Empowered Schools.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#1C6278">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shared.css">
+  <style>
+    /* ---- Draft helpers (delete before going live) ---- */
+    .draft-banner {
+      background: #FFF4D6;
+      border-bottom: 1px solid #E8D49A;
+      color: #6B5313;
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 0.6rem var(--gutter);
+    }
+    .ph {
+      background: #FFF4D6;
+      outline: 1px dashed #D9B95C;
+      border-radius: 3px;
+      padding: 0 0.2em;
+    }
+    .bg-teal .ph, .bg-charcoal .ph { color: var(--charcoal); }
+
+    /* ---- Hero CTA ---- */
+    .hero-actions { margin-top: 2.25rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+    /* ---- Impact stats ---- */
+    .impact-bar {
+      background: var(--white);
+      border-bottom: 1px solid var(--stone);
+      padding: 2.75rem 0;
+    }
+    .impact-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .impact-stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.4rem;
+      padding: 0 1.25rem;
+    }
+    .impact-stat + .impact-stat { border-left: 1px solid var(--stone); }
+    .impact-num {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 500;
+      color: var(--teal);
+      line-height: 1;
+    }
+    .impact-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      max-width: 170px;
+    }
+
+    /* ---- Problem / why ---- */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+    .why-card {
+      background: var(--white);
+      border: 1px solid var(--stone);
+      border-radius: 10px;
+      padding: 1.75rem;
+    }
+    .why-card h3 { font-size: 1rem; font-weight: 500; color: var(--charcoal); margin-bottom: 0.5rem; }
+    .why-card p  { font-size: 0.875rem; color: var(--text-muted); line-height: 1.72; }
+
+    /* ---- Built tools (case cards) ---- */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+    .tool-card {
+      background: var(--off-white);
+      border-radius: 12px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .tool-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+      background: var(--teal-pale);
+      padding: 0.2rem 0.65rem;
+      border-radius: 100px;
+      margin-bottom: 0.85rem;
+    }
+    .tool-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      line-height: 1.2;
+      margin-bottom: 0.65rem;
+    }
+    .tool-card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.72; }
+    .tool-meta {
+      margin-top: auto;
+      padding-top: 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      border-top: 1px solid var(--stone-dark);
+      margin-top: 1.5rem;
+    }
+    .tool-meta dt {
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+    }
+    .tool-meta dd { font-size: 0.9rem; color: var(--charcoal); font-weight: 500; }
+
+    /* ---- Benefit columns ---- */
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      margin-top: 3rem;
+      border-top: 1px solid var(--stone-dark);
+    }
+    .benefit-col { padding: 2.25rem 2rem 0 0; }
+    .benefit-col + .benefit-col { padding-left: 2rem; border-left: 1px solid var(--stone-dark); }
+    .benefit-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--teal);
+      opacity: 0.3;
+      line-height: 1;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+    .benefit-col h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+    .benefit-col p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.72; margin-bottom: 0.9rem; }
+    .benefit-col ul { display: flex; flex-direction: column; gap: 0.45rem; }
+    .benefit-col li {
+      font-size: 0.875rem;
+      color: var(--text);
+      padding-left: 1.1rem;
+      position: relative;
+      line-height: 1.6;
+    }
+    .benefit-col li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.6em;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+
+    /* ---- Where it helps (areas) ---- */
+    .area-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 3rem;
+      border-top: 1px solid var(--stone-dark);
+      border-left: 1px solid var(--stone-dark);
+    }
+    .area-item {
+      padding: 1.6rem 1.75rem;
+      border-right: 1px solid var(--stone-dark);
+      border-bottom: 1px solid var(--stone-dark);
+      background: var(--white);
+    }
+    .area-item h3 { font-size: 1rem; font-weight: 500; color: var(--charcoal); margin-bottom: 0.4rem; }
+    .area-item p  { font-size: 0.85rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* ---- Process ---- */
+    .process-rows { margin-top: 3rem; }
+    .process-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 1.1fr;
+      gap: 2rem;
+      padding: 2.25rem 0;
+      border-bottom: 1px solid var(--stone);
+      align-items: start;
+    }
+    .process-row:first-child { border-top: 1px solid var(--stone); }
+    .process-num {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      color: var(--teal);
+      opacity: 0.28;
+      line-height: 1;
+    }
+    .process-row h3 { font-size: 1.05rem; font-weight: 500; color: var(--charcoal); margin-bottom: 0.25rem; }
+    .process-when {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+    .process-row p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.75; }
+
+    /* ---- Safeguards (dark band) ---- */
+    .safe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem 3rem;
+      margin-top: 2.75rem;
+    }
+    .safe-item h3 { font-size: 1rem; font-weight: 500; color: var(--white); margin-bottom: 0.4rem; }
+    .safe-item p  { font-size: 0.9rem; color: rgba(255,255,255,0.75); line-height: 1.72; }
+
+    /* ---- Fit check ---- */
+    .fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 3rem; }
+    .fit-card { border-radius: 12px; padding: 2rem; border: 1px solid var(--stone-dark); background: var(--white); }
+    .fit-card h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 500; color: var(--charcoal); margin-bottom: 1rem; }
+    .fit-card ul { display: flex; flex-direction: column; gap: 0.6rem; }
+    .fit-card li { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; padding-left: 1.5rem; position: relative; }
+    .fit-card.yes li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-weight: 500; }
+    .fit-card.no  li::before { content: '–'; position: absolute; left: 0.2rem; color: var(--text-muted); }
+
+    .s-intro--wide { max-width: 680px; }
+
+    @media (max-width: 900px) {
+      .impact-inner { grid-template-columns: repeat(2, 1fr); row-gap: 2rem; }
+      .impact-stat:nth-child(3) { border-left: none; }
+      .why-grid, .tools-grid, .fit-grid, .safe-grid { grid-template-columns: 1fr; }
+      .area-grid { grid-template-columns: repeat(2, 1fr); }
+      .benefit-grid { grid-template-columns: 1fr; }
+      .benefit-col, .benefit-col + .benefit-col { padding: 2rem 0; border-left: none; border-bottom: 1px solid var(--stone-dark); }
+      .process-row { grid-template-columns: 60px 1fr; }
+      .process-row > p { grid-column: 2; }
+    }
+    @media (max-width: 600px) {
+      .impact-inner { grid-template-columns: 1fr; }
+      .impact-stat + .impact-stat { border-left: none; border-top: 1px solid var(--stone); padding-top: 1.5rem; }
+      .area-grid { grid-template-columns: 1fr; }
+      .process-num { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="draft-banner">
+  <strong>Draft, not live.</strong> This page isn't linked from the site menu or sitemap. Highlighted text <span class="ph">[like this]</span> is a placeholder for real details.
+</div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="uploads/empowered-logo.svg" alt="Empowered Schools"></a>
+    <ul class="nav-links">
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="workshops.html">Workshops</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Get in touch</a>
+    <button class="nav-hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="nav-mobile">
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="workshops.html">Workshops</a>
+    <a href="contact.html">Contact</a>
+    <a href="contact.html" class="btn btn-primary">Get in touch</a>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <span class="page-hero-eyebrow">Bespoke School Software</span>
+    <h1 class="page-hero-title">Software built for your school, inside your school.</h1>
+    <p class="page-hero-sub">I come to your school, sit with the people doing the work, and build tools that fit how you actually operate. Less manual admin, real cost savings, and clearer insight into your students.</p>
+    <div class="hero-actions">
+      <a href="contact.html" class="btn btn-ghost-white btn-lg">Book a discovery visit</a>
+    </div>
+  </div>
+</div>
+
+<!-- IMPACT STATS -->
+<div class="impact-bar">
+  <div class="impact-inner">
+    <div class="impact-stat">
+      <span class="impact-num"><span class="ph">[X]</span></span>
+      <span class="impact-label">tools built and in daily use at my own school</span>
+    </div>
+    <div class="impact-stat">
+      <span class="impact-num"><span class="ph">[X] hrs</span></span>
+      <span class="impact-label">of staff time saved each term</span>
+    </div>
+    <div class="impact-stat">
+      <span class="impact-num"><span class="ph">$[X]k</span></span>
+      <span class="impact-label">estimated annual saving in staff time and subscriptions</span>
+    </div>
+    <div class="impact-stat">
+      <span class="impact-num"><span class="ph">[X]</span></span>
+      <span class="impact-label">staff using these tools every week</span>
+    </div>
+  </div>
+</div>
+
+<!-- WHY -->
+<section class="section bg-off-white">
+  <div class="container">
+    <span class="s-eyebrow">The problem</span>
+    <h2 class="s-title">Schools run on spreadsheets, email chains, and goodwill.</h2>
+    <p class="s-intro s-intro--wide">Off-the-shelf systems cover the big things. Everything in between gets done by hand: copied between systems, chased by email, and held together by a few people who know how it all works.</p>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <h3>Hours lost to manual work</h3>
+        <p>Business managers, registrars, and admin teams re-keying the same data, building the same reports, and chasing the same approvals every term.</p>
+      </div>
+      <div class="why-card">
+        <h3>Data you have but can't use</h3>
+        <p>Attendance, results, and pastoral data sit in separate places. Pulling them together to understand a student or a cohort takes days, so it rarely happens.</p>
+      </div>
+      <div class="why-card">
+        <h3>Software that doesn't fit</h3>
+        <p>Commercial products are built for every school, so they fit none perfectly. You pay for features you don't use and work around the ones you need.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT I'VE BUILT -->
+<section class="section bg-white" id="built">
+  <div class="container">
+    <span class="s-eyebrow">What I've built</span>
+    <h2 class="s-title">Proven in my own school first.</h2>
+    <p class="s-intro s-intro--wide">Every tool below was built for a real problem at <span class="ph">[my school / a WA secondary school]</span> and is in use today. Nothing I offer your school is untested.</p>
+
+    <div class="tools-grid">
+      <div class="tool-card">
+        <span class="tool-tag">Business &amp; operations</span>
+        <h3><span class="ph">[Tool name, e.g. Excursion &amp; event approvals]</span></h3>
+        <p><span class="ph">[One or two sentences: what it replaced (paper forms / email chains), what it does now, who uses it.]</span></p>
+        <dl class="tool-meta">
+          <div><dt>Time saved</dt><dd><span class="ph">[X hrs / term]</span></dd></div>
+          <div><dt>Used by</dt><dd><span class="ph">[Admin, finance]</span></dd></div>
+        </dl>
+      </div>
+      <div class="tool-card">
+        <span class="tool-tag">Recruitment</span>
+        <h3>Applicant shortlisting assistant</h3>
+        <p>Reads applications against the selection criteria, produces ratings and draft shortlisting reasons, and gives the panel a shareable summary. The panel still makes every decision, with the groundwork already done.</p>
+        <dl class="tool-meta">
+          <div><dt>Time saved</dt><dd><span class="ph">[X hrs per vacancy]</span></dd></div>
+          <div><dt>Used by</dt><dd><span class="ph">[Selection panels]</span></dd></div>
+        </dl>
+      </div>
+      <div class="tool-card">
+        <span class="tool-tag">Student analysis</span>
+        <h3>Learning area results dashboards</h3>
+        <p>Turns SAIS learning area reports into one interactive dashboard per subject: grade distributions, comparison with like schools, trends over time, and suggested discussion points for HOLA reviews.</p>
+        <dl class="tool-meta">
+          <div><dt>Time saved</dt><dd><span class="ph">[X hrs per review]</span></dd></div>
+          <div><dt>Used by</dt><dd><span class="ph">[HOLAs, admin team]</span></dd></div>
+        </dl>
+      </div>
+      <div class="tool-card">
+        <span class="tool-tag">Student support</span>
+        <h3>Year 10 progress tracker</h3>
+        <p><span class="ph">[Describe the tick &amp; flick tool: what it tracks, how it flags students at risk of not meeting requirements, and how staff act on it.]</span></p>
+        <dl class="tool-meta">
+          <div><dt>Students flagged early</dt><dd><span class="ph">[X per term]</span></dd></div>
+          <div><dt>Used by</dt><dd><span class="ph">[Year coordinators]</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="section bg-off-white">
+  <div class="container">
+    <span class="s-eyebrow">The difference it makes</span>
+    <h2 class="s-title">Time back. Money back. Students seen sooner.</h2>
+
+    <div class="benefit-grid">
+      <div class="benefit-col">
+        <span class="benefit-num">01</span>
+        <h3>Time</h3>
+        <p>The biggest return is hours handed back to the people who keep your school running.</p>
+        <ul>
+          <li>Repetitive data entry and reporting automated</li>
+          <li>Approvals and requests tracked in one place, not inboxes</li>
+          <li>Reports that took days produced in minutes</li>
+        </ul>
+      </div>
+      <div class="benefit-col">
+        <span class="benefit-num">02</span>
+        <h3>Money</h3>
+        <p>Time saved has a dollar value, and bespoke tools can replace subscriptions you're only half using.</p>
+        <ul>
+          <li><span class="ph">[e.g. $X saved in admin hours per year]</span></li>
+          <li><span class="ph">[e.g. $X in subscriptions retired]</span></li>
+          <li>One-off build cost, not an ongoing per-seat licence</li>
+        </ul>
+      </div>
+      <div class="benefit-col">
+        <span class="benefit-num">03</span>
+        <h3>Students</h3>
+        <p>When data is joined up and easy to read, staff spot students who need help before it's too late.</p>
+        <ul>
+          <li>Attendance, results, and pastoral data in one view</li>
+          <li>Early flags for students at risk of falling behind</li>
+          <li>Cohort and subject analysis that informs planning</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHERE IT HELPS -->
+<section class="section bg-stone">
+  <div class="container">
+    <span class="s-eyebrow">Where it helps</span>
+    <h2 class="s-title">Built mostly for the business side of school.</h2>
+    <p class="s-intro s-intro--wide">The biggest wins are usually in administration and operations, where processes repeat every term and small savings add up fast.</p>
+
+    <div class="area-grid">
+      <div class="area-item">
+        <h3>Finance &amp; procurement</h3>
+        <p>Purchase requests, budget tracking by cost centre, and approvals without the paper trail.</p>
+      </div>
+      <div class="area-item">
+        <h3>HR &amp; recruitment</h3>
+        <p>Shortlisting support, onboarding checklists, and staff records that stay up to date.</p>
+      </div>
+      <div class="area-item">
+        <h3>Events &amp; excursions</h3>
+        <p>Approvals, risk assessments, consent, and costs managed in one flow.</p>
+      </div>
+      <div class="area-item">
+        <h3>Timetabling &amp; relief</h3>
+        <p>Relief allocation, room bookings, and duty rosters without the whiteboard scramble.</p>
+      </div>
+      <div class="area-item">
+        <h3>Reporting &amp; compliance</h3>
+        <p>Board, network, and system reports assembled from data you already hold.</p>
+      </div>
+      <div class="area-item">
+        <h3>Student data &amp; tracking</h3>
+        <p>Dashboards that bring together attendance, achievement, and wellbeing to support every student.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section bg-white">
+  <div class="container">
+    <span class="s-eyebrow">How it works</span>
+    <h2 class="s-title">Start small. Prove the value. Hand it over.</h2>
+    <p class="s-intro s-intro--wide">I don't arrive with a product to sell you. I arrive with questions, and we build only what's worth building.</p>
+
+    <div class="process-rows">
+      <div class="process-row">
+        <div class="process-num">01</div>
+        <div><span class="process-when"><span class="ph">[1–2 days on site]</span></span><h3>Discovery visit</h3></div>
+        <p>I spend time with your business manager, admin team, and leaders to see how work actually gets done, and where the time and money are going.</p>
+      </div>
+      <div class="process-row">
+        <div class="process-num">02</div>
+        <div><span class="process-when">Short report</span><h3>Prioritise</h3></div>
+        <p>You get a clear shortlist of opportunities, each with an estimate of time saved, cost, and effort. You choose what to build, if anything.</p>
+      </div>
+      <div class="process-row">
+        <div class="process-num">03</div>
+        <div><span class="process-when"><span class="ph">[Typically X–Y weeks]</span></span><h3>Build with your staff</h3></div>
+        <p>I build in short cycles, testing with the people who will use it every day. Working versions early, refined until it fits.</p>
+      </div>
+      <div class="process-row">
+        <div class="process-num">04</div>
+        <div><span class="process-when">Handover</span><h3>Train, document, own</h3></div>
+        <p>Your staff are trained, everything is documented, and your school owns what's built. Ongoing support is available, but you're never locked in.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFEGUARDS -->
+<section class="section bg-charcoal">
+  <div class="container">
+    <span class="s-eyebrow s-eyebrow--light">Built responsibly</span>
+    <h2 class="s-title s-title--white">Student data is treated with care.</h2>
+    <div class="safe-grid">
+      <div class="safe-item">
+        <h3>Your systems, your data</h3>
+        <p>Tools are built on platforms your school already uses and approves, wherever possible. Data stays within your environment. <span class="ph">[Confirm the platforms you build on, e.g. Microsoft 365 / Google Workspace.]</span></p>
+      </div>
+      <div class="safe-item">
+        <h3>Aligned with system policy</h3>
+        <p>Built to work within Department and sector requirements for privacy, information security, and records management. <span class="ph">[Name the specific policies you follow.]</span></p>
+      </div>
+      <div class="safe-item">
+        <h3>People make the decisions</h3>
+        <p>Where AI is involved, it does the groundwork and staff make the calls. Nothing about a student or staff member is decided automatically.</p>
+      </div>
+      <div class="safe-item">
+        <h3>No lock-in</h3>
+        <p>Your school owns what's built, with documentation so your own staff or another provider can maintain it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIT CHECK -->
+<section class="section bg-off-white">
+  <div class="container">
+    <span class="s-eyebrow">Is it a fit?</span>
+    <h2 class="s-title">Honest about when this makes sense.</h2>
+    <div class="fit-grid">
+      <div class="fit-card yes">
+        <h3>A good fit if…</h3>
+        <ul>
+          <li>Your admin team spends hours each week on the same manual tasks</li>
+          <li>You have useful data but no easy way to see it together</li>
+          <li>You're paying for software that only half fits</li>
+          <li>You want tools your school owns, not another subscription</li>
+        </ul>
+      </div>
+      <div class="fit-card no">
+        <h3>Probably not if…</h3>
+        <ul>
+          <li>You need to replace a core system like your student management system or finance package</li>
+          <li>An existing product already does the job well. I'll tell you if it does.</li>
+          <li>There's no one at your school able to own the tool after handover</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:2rem; font-size:0.9rem; color:var(--text-muted); max-width:680px;">Looking to build this capability in your own staff instead? See the <a href="services.html#ai" class="link-teal">Tool Building Cohort</a>, where I work with a staff group over a semester so they can build tools themselves.</p>
+  </div>
+</section>
+
+<!-- INVESTMENT -->
+<section class="section bg-teal">
+  <div class="container-narrow">
+    <span class="s-eyebrow s-eyebrow--light">Investment</span>
+    <h2 class="s-title s-title--white">Scoped to the value, not the hours.</h2>
+    <p style="font-size:1.05rem; line-height:1.75; color:rgba(255,255,255,0.78); margin-bottom:1rem;">Every project is scoped after the discovery visit, with a clear estimate of what it will save before you commit to anything. <span class="ph">[Decide: is the discovery visit free, fixed-fee, or credited against a build?]</span></p>
+    <p style="font-size:1.05rem; line-height:1.75; color:rgba(255,255,255,0.78); margin-bottom:2.5rem;">The first conversation is always free.</p>
+    <a href="contact.html" class="btn btn-ghost-white btn-lg">Start that conversation</a>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-band">
+  <div class="container-narrow">
+    <span class="s-eyebrow s-eyebrow--center">Get in touch</span>
+    <h2 class="s-title s-title--center">What's taking up your team's time?</h2>
+    <p>Tell me about the processes that frustrate your staff most. We'll work out whether software can help.</p>
+    <a href="mailto:james@empoweredschools.com.au" class="btn btn-primary btn-lg">james@empoweredschools.com.au</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">Empowered Schools.</div>
+      <p class="footer-desc">Practical consulting for WA schools: AI, leadership, pedagogy, inclusion, and wellbeing.</p>
+    </div>
+    <div>
+      <span class="footer-col-label">Pages</span>
+      <nav class="footer-nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About James</a>
+        <a href="services.html">Services</a>
+        <a href="workshops.html">Workshops</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+    <div>
+      <span class="footer-col-label">Contact</span>
+      <div class="footer-contact-items">
+        <span>James Lorimer</span>
+        <a href="mailto:james@empoweredschools.com.au">james@empoweredschools.com.au</a>
+        <a href="http://www.empoweredschools.com.au">www.empoweredschools.com.au</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Empowered Schools. All rights reserved.</span>
+    <span>Western Australia</span>
+  </div>
+</footer>
+
+<script src="shared.js"></script>
+</body>
+</html>
