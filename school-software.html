@@ -142,6 +142,24 @@
     }
     .tool-meta dd { font-size: 0.9rem; color: var(--charcoal); font-weight: 500; }
 
+    .tools-more {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 2.5rem;
+      padding-top: 2.25rem;
+      border-top: 1px solid var(--stone);
+    }
+    .tools-more h3 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--charcoal);
+      margin-bottom: 0.5rem;
+    }
+    .tools-more p { font-size: 0.925rem; color: var(--text-muted); line-height: 1.75; }
+    @media (max-width: 900px) { .tools-more { grid-template-columns: 1fr; gap: 1.75rem; } }
+
     /* ---- Benefit columns ---- */
     .benefit-grid {
       display: grid;
@@ -423,6 +441,17 @@
           <div><dt>Takes in</dt><dd>Staff, classes, teaching areas, duties</dd></div>
           <div><dt>Produces</dt><dd>Whole-school timetable and duty roster</dd></div>
         </dl>
+      </div>
+    </div>
+
+    <div class="tools-more">
+      <div>
+        <h3>And many more.</h3>
+        <p>These are just four examples. Every tool I build is adapted to your school's context: your data, your structures, and the way your staff actually work. Nothing is dropped in off the shelf.</p>
+      </div>
+      <div>
+        <h3>Finding what else is possible.</h3>
+        <p>Often the most valuable work is uncovering opportunities a school hadn't thought of. I'll help you explore other pathways where software could save time, reduce cost, or give you better insight into your students.</p>
       </div>
     </div>
   </div>
